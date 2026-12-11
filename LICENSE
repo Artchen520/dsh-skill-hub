@@ -1,0 +1,60 @@
+MIT License
+
+Copyright (c) 2026 dsh-skill-hub contributors
+
+---
+
+Attribution note
+
+This project's design was informed by tuogusa/dsh-skill-manager (MIT),
+Copyright (c) 2026 tuogusa:
+https://github.com/tuogusa/dsh-skill-manager
+
+It is a NEW IMPLEMENTATION, not a fork. It shares no significant source code
+with that project: a line-level comparison finds roughly 0.4% overlap in the
+host half and 0.7% in the client half, and every shared line is boilerplate
+from the DeepSeek Harness plugin conventions themselves (the
+`ctx.webServer.register` route shape and the `settings.section` slot
+registration), not transferred logic.
+
+The specific ideas taken from that project are:
+
+  - implementing "disable" by renaming SKILL.md to SKILL.md.disabled, so the
+    skill leaves the catalog while its files stay in place; and
+  - implementing "delete" as a move into a trash directory that stays
+    restorable for the current run.
+
+Both are conventions used across several DSH plugin projects rather than
+anything unique to one author.
+
+Problems found and handled beyond that project's scope:
+
+  - directory junctions and symlinks report isDirectory() === false, so a
+    naive readdir filter silently drops linked skills entirely;
+  - disabling or deleting a linked skill can reach the link TARGET, and a
+    recursive purge would destroy an external tool's install directory, so
+    both operations are refused for linked skills;
+  - skills/change is not a browser-forwarded event, so the `/` menu cache
+    never learns that a skill was toggled. This plugin announces
+    plugin-manager/changed after every mutation, which is forwarded and is
+    what the client skill cache actually listens to.
+
+---
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

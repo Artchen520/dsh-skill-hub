@@ -1,0 +1,4 @@
+# dsh-skill-hub bundle patch: mounts the host plugin after `dsh plugin add`.
+- insert:
+    - id: skill-hub
+      name: 'dsh-skill-hub'

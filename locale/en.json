@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill hub",
+    "description": "Browse, disable, and delete the skills DeepSeek Harness itself owns: the user-level and project-level skill directories. Other AI tools' skills are left alone."
+  }
+}
