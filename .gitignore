@@ -11,3 +11,4 @@ Thumbs.db
 
 # 临时文件
 .git-commit-msg.txt
+.git-msg.tmp

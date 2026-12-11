@@ -13,9 +13,6 @@
 
 首个可用版本。
 
-> 版本链接暂指向 `main` 分支的提交历史——仓库目前还没有打 tag。将来发版时再补
-> `v1.0.0` 之类的 tag，并把下面的链接换成对应的 compare / release 地址。
-
 ### 新增
 
 - **设置页「技能管理」面板**，按来源分组列出 DSH 自己的技能：名称、描述、来源级别
@@ -69,5 +66,5 @@
   （改名实现禁用、回收站实现删除），两者在 DSH 插件生态里都是通用做法。
   完整归属说明见 [LICENSE](LICENSE)。
 
-[Unreleased]: https://github.com/Artchen520/dsh-skill-hub/commits/main
-[1.0.0]: https://github.com/Artchen520/dsh-skill-hub/commits/main
+[Unreleased]: https://github.com/Artchen520/dsh-skill-hub/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Artchen520/dsh-skill-hub/releases/tag/v1.0.0
