@@ -37,6 +37,14 @@
 
 ## 安装
 
+## 从 GitHub 安装
+
+```
+dsh plugin --profile web add github:Artchen520/dsh-skill-hub
+```
+
+或安装本地目录：
+
 ```
 dsh plugin --profile web add <本目录>
 ```
@@ -68,7 +76,16 @@ npm test        # 托管根逻辑的往返测试
 - 只支持 DSH 自己的两个目录，这是刻意的范围。
 - 回收站只在本次宿主运行内有效，重启即清空。
 - 禁用依赖 `dsh-skill-filesystem` 只认 `SKILL.md` 的约定；若未来 DSH 改变技能发现规则，需要同步调整。
+- 只在 DSH `0.2.2-rc.5` / Windows / Node 26 上实测过，其他版本未验证。
+- 技能管理页在操作后需要点一次「刷新」；但 `/` 菜单会自动更新（靠 `plugin-manager/changed` 事件）。
+
+## Windows 链接处理的两个坑
+
+这两个都是实测踩出来的，Windows 上写同类工具要注意：
+
+1. `lstat().isSymbolicLink()` 对 **Node 自己创建的 junction 返回 `false`**，只有外部工具创建的才返回 `true`。只靠它判断会漏掉一类链接，所以本实现同时检查 lstat 和 `readdir` 的 dirent。
+2. 删除**目录型 junction 必须用 `rmdirSync`**：`unlinkSync` 报 EPERM，而 `rmSync(recursive: true)` 会顺着链接把**目标目录的内容**删掉。这正是本插件对链接型技能一律拒绝删除的原因。
 
 ## 许可
 
-MIT
+MIT，见 [LICENSE](LICENSE)。设计参考了 tuogusa/dsh-skill-manager，但非 fork，详见 LICENSE 中的归属说明。
