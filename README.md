@@ -88,6 +88,10 @@ npm test        # 托管根逻辑的往返测试
 1. `lstat().isSymbolicLink()` 对 **Node 自己创建的 junction 返回 `false`**，只有外部工具创建的才返回 `true`。只靠它判断会漏掉一类链接，所以本实现同时检查 lstat 和 `readdir` 的 dirent。
 2. 删除**目录型 junction 必须用 `rmdirSync`**：`unlinkSync` 报 EPERM，而 `rmSync(recursive: true)` 会顺着链接把**目标目录的内容**删掉。这正是本插件对链接型技能一律拒绝删除的原因。
 
+## 版本记录
+
+见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。设计参考了 tuogusa/dsh-skill-manager，但非 fork，详见 LICENSE 中的归属说明。

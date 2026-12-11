@@ -8,3 +8,6 @@ Thumbs.db
 .env.*
 *.token
 .pat
+
+# 临时文件
+.git-commit-msg.txt
