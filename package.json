@@ -25,6 +25,7 @@
   "files": [
     "lib",
     "locale",
+    "docs",
     "cordis.patch.yml",
     "icon.svg",
     "README.md",

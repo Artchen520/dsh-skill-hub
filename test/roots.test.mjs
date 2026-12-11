@@ -158,6 +158,60 @@ test('a linked skill refuses both disable and delete, and the link target surviv
   }
 })
 
+test('a folded block description is read as text, not as the >- marker', () => {
+  const f = fixture()
+  try {
+    writeFileSync(join(f.skillDir, SKILL_FILE), [
+      '---',
+      'name: folded',
+      'description: >-',
+      '  first part of the text,',
+      '  continuing on the next line.',
+      'user-invocable: true',
+      '---',
+      '',
+      'body',
+    ].join('\n'))
+    const [skill] = f.list()
+    assert.equal(skill.name, 'folded')
+    assert.equal(skill.description, 'first part of the text, continuing on the next line.')
+    assert.equal(skill.userInvocable, true)
+  } finally {
+    f.dispose()
+  }
+})
+
+test('a literal block description keeps its line breaks', () => {
+  const f = fixture()
+  try {
+    writeFileSync(join(f.skillDir, SKILL_FILE), [
+      '---',
+      'name: literal',
+      'description: |',
+      '  line one',
+      '  line two',
+      '---',
+      '',
+      'body',
+    ].join('\n'))
+    const [skill] = f.list()
+    assert.equal(skill.description, 'line one\nline two')
+  } finally {
+    f.dispose()
+  }
+})
+
+test('a quoted description keeps single-line semantics', () => {
+  const f = fixture()
+  try {
+    writeFileSync(join(f.skillDir, SKILL_FILE), '---\nname: quoted\ndescription: "a plain value"\n---\n\nbody\n')
+    const [skill] = f.list()
+    assert.equal(skill.description, 'a plain value')
+  } finally {
+    f.dispose()
+  }
+})
+
 test('purging a trashed link removes only the link, never the target', () => {
   const f = fixture()
   const outside = mkdtempSync(join(tmpdir(), 'skill-hub-outside-'))

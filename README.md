@@ -2,6 +2,8 @@
 
 在 DSH 网页版的 **设置 → 技能管理** 里，管理 DeepSeek Harness **自己**的技能。
 
+![技能管理界面](docs/skill-hub-settings.png)
+
 ## 与同类项目的关系
 
 本项目是**独立实现，不是 fork**。设计上参考了 [tuogusa/dsh-skill-manager](https://github.com/tuogusa/dsh-skill-manager)（MIT），但两边没有实质性的共享代码——逐行比对，宿主侧重合约 0.4%、浏览器侧约 0.7%，且重合的每一行都是 DSH 插件框架本身的样板写法（`ctx.webServer.register` 的路由形状、`settings.section` 的注册方式），不是搬运过来的逻辑。
