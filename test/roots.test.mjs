@@ -2,18 +2,19 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import test from 'node:test'
 
 import {
-  DISABLED_SUFFIX, SKILL_FILE, isInside, listSkills, managedRoots, moveToTrash,
-  purgeTrash, restoreFromTrash, setDisabled,
+  DISABLED_SUFFIX, LEGACY_TRASH_DIR_NAMES, SKILL_FILE, TRASH_DIR_NAME, isInside,
+  listSkills, managedRoots, moveToTrash, purgeTrash, restoreFromTrash, setDisabled,
+  sweepTrash,
 } from '../lib/roots.js'
 
 /** Build an isolated workspace plus an isolated DSH home. */
 function fixture() {
-  const workspace = mkdtempSync(join(tmpdir(), 'skill-hub-test-'))
-  const home = mkdtempSync(join(tmpdir(), 'skill-hub-home-'))
+  const workspace = mkdtempSync(join(tmpdir(), 'owned-skills-test-'))
+  const home = mkdtempSync(join(tmpdir(), 'owned-skills-home-'))
   const skillDir = join(workspace, '.dsh', 'skills', 'demo')
   mkdirSync(skillDir, { recursive: true })
   writeFileSync(
@@ -129,7 +130,7 @@ test('a linked skill refuses both disable and delete, and the link target surviv
   const f = fixture()
   try {
     // A real skill directory outside the managed roots, linked into the root.
-    const outside = mkdtempSync(join(tmpdir(), 'skill-hub-outside-'))
+    const outside = mkdtempSync(join(tmpdir(), 'owned-skills-outside-'))
     writeFileSync(join(outside, SKILL_FILE), '---\nname: linked\ndescription: external\n---\n\nbody\n')
     const linkPath = join(f.workspace, '.dsh', 'skills', 'linked')
     try {
@@ -212,12 +213,44 @@ test('a quoted description keeps single-line semantics', () => {
   }
 })
 
+test('a sweep clears both the current and the pre-2.0 trash directories', () => {
+  const f = fixture()
+  try {
+    // The trash sits beside each skill root, not beside the workspace itself.
+    const parents = f.roots.map((entry) => dirname(entry.root))
+    const created = { current: [], legacy: [] }
+    for (const parent of parents) {
+      for (const [kind, name] of [
+        ['current', TRASH_DIR_NAME],
+        ['legacy', LEGACY_TRASH_DIR_NAMES[0]],
+      ]) {
+        const dir = join(parent, name)
+        mkdirSync(dir, { recursive: true })
+        writeFileSync(join(dir, 'leftover.txt'), 'stale')
+        created[kind].push(dir)
+      }
+    }
+
+    sweepTrash(f.roots)
+
+    for (const dir of [...created.current, ...created.legacy]) {
+      assert.ok(!existsSync(dir), `${dir} should be gone`)
+    }
+  } finally {
+    f.dispose()
+  }
+})
+
+test('the current trash name is not also listed as a legacy name', () => {
+  assert.ok(!LEGACY_TRASH_DIR_NAMES.includes(TRASH_DIR_NAME))
+})
+
 test('purging a trashed link removes only the link, never the target', () => {
   const f = fixture()
-  const outside = mkdtempSync(join(tmpdir(), 'skill-hub-outside-'))
+  const outside = mkdtempSync(join(tmpdir(), 'owned-skills-outside-'))
   try {
     writeFileSync(join(outside, SKILL_FILE), '---\nname: linked\n---\n\nbody\n')
-    const trashDir = join(f.workspace, '.dsh', '.dsh-skill-hub-trash')
+    const trashDir = join(f.workspace, '.dsh', '.dsh-owned-skills-trash')
     mkdirSync(trashDir, { recursive: true })
     const trashedLink = join(trashDir, 'linked.stale')
     symlinkSync(outside, trashedLink, 'junction')

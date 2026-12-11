@@ -1,8 +1,19 @@
-# dsh-skill-hub
+# dsh-owned-skills
 
 在 DSH 网页版的 **设置 → 技能管理** 里，管理 DeepSeek Harness **自己**的技能。
 
-![技能管理界面](docs/skill-hub-settings.png)
+![技能管理界面](docs/owned-skills-settings.png)
+
+## 为什么改过名字
+
+本插件原名 `dsh-skill-hub`。awesome-dsh-plugin 列表上已经有三个同名包
+（`cheshireez/`、`hoshino114/`、`amd47802574/`），它们的 npm 包名和挂载 id
+也都是 `dsh-skill-hub` / `skill-hub`，同时安装会撞 loader id
+（`duplicate loader entry id: skill-hub`）。现改名为 `dsh-owned-skills`，挂载 id
+为 `owned-skills`，可以与那三个并存。
+
+**从 1.x 升级**：先 `dsh plugin --profile web remove dsh-skill-hub`，再装新版。
+旧版本留在技能根旁边的 `.dsh-skill-hub-trash` 回收目录，会在新版首次启动时清掉。
 
 ## 与同类项目的关系
 
@@ -34,7 +45,7 @@
 
 - **看**：名称、描述、来源级别、完整路径、大小、文件数、是否可被模型调用、当前启用状态。
 - **禁用（归档）**：把技能目录里的 `SKILL.md` 改名为 `SKILL.md.disabled`。目录和附带资源留在原处，DSH 的文件监听会热生效，模型目录和 `/` 菜单里立刻消失。随时可以「启用」改回来。
-- **删除**：整个技能目录移入同根同级的 `.dsh-skill-hub-trash` 回收目录，本次运行内可以「恢复」或「彻底删除」。宿主重启后回收目录被清理，等于删除已确认。
+- **删除**：整个技能目录移入同根同级的 `.dsh-owned-skills-trash` 回收目录，本次运行内可以「恢复」或「彻底删除」。宿主重启后回收目录被清理，等于删除已确认。
 - **链接型技能**：如果技能目录是 junction / 符号链接（例如 `ego-browser` 这类由外部工具装进来的），**禁用和删除按钮都置灰**。禁用会改名到链接目标本体；删除更危险——回收站的彻底删除是递归删除，会顺着链接把目标目录整个删掉。这类技能请在安装它的工具里处理。宿主侧同样会拒绝，不是只靠界面置灰。
 
 ## 安装
@@ -42,7 +53,7 @@
 ## 从 GitHub 安装
 
 ```
-dsh plugin --profile web add github:Artchen520/dsh-skill-hub
+dsh plugin --profile web add github:Artchen520/dsh-owned-skills
 ```
 
 或安装本地目录：
@@ -56,7 +67,7 @@ dsh plugin --profile web add <本目录>
 移除：
 
 ```
-dsh plugin --profile web remove dsh-skill-hub
+dsh plugin --profile web remove dsh-owned-skills
 ```
 
 ## 安全边界

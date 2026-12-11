@@ -9,6 +9,35 @@
 
 暂无。
 
+## [2.0.0] - 2026-12-12
+
+### 变更（破坏性）
+
+- **包名 `dsh-skill-hub` → `dsh-owned-skills`**，仓库改为
+  `Artchen520/dsh-owned-skills`。
+- **挂载 id `skill-hub` → `owned-skills`**（`cordis.patch.yml` 的 `insert.id`、
+  宿主侧 `export const name`、浏览器侧 `__ModuleLoader__.load({ id })`、
+  `settings.section` 的 slot id、`mod.exports.name` 全部同步）。
+- **HTTP 前缀 `/api/skill-hub` → `/api/owned-skills`**。
+- **回收目录 `.dsh-skill-hub-trash` → `.dsh-owned-skills-trash`**；旧名的目录
+  在首次启动时由 `sweepTrash` 一并清理（`LEGACY_TRASH_DIR_NAMES`）。
+- 版本号直接跳到 2.0.0：挂载 id 与路由都变了，对已安装用户是破坏性变更。
+
+### 原因
+
+awesome-dsh-plugin 列表上已有三个同名同挂载 id 的 `dsh-skill-hub`
+（cheshireez / hoshino114 / amd47802574），npm 包名 `dsh-skill-hub` 也已被
+cheshireez 占用，同时安装会撞 loader id。改名后可与之并存，也能发布自己的 npm 包。
+
+### 升级
+
+先移除旧版再装新版：
+
+```
+dsh plugin --profile web remove dsh-skill-hub
+dsh plugin --profile web add dsh-owned-skills
+```
+
 ## [1.0.0] - 2026-12-11
 
 首个可用版本。
@@ -66,5 +95,6 @@
   （改名实现禁用、回收站实现删除），两者在 DSH 插件生态里都是通用做法。
   完整归属说明见 [LICENSE](LICENSE)。
 
-[Unreleased]: https://github.com/Artchen520/dsh-skill-hub/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Artchen520/dsh-skill-hub/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Artchen520/dsh-owned-skills/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Artchen520/dsh-owned-skills/releases/tag/v2.0.0
+[1.0.0]: https://github.com/Artchen520/dsh-owned-skills/releases/tag/v1.0.0

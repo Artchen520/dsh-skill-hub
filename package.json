@@ -1,15 +1,15 @@
 {
-  "name": "dsh-skill-hub",
-  "version": "1.0.0",
+  "name": "dsh-owned-skills",
+  "version": "2.0.0",
   "description": "Manage the skills DeepSeek Harness itself owns: browse, disable (archive), and delete user-level and project-level skills from a settings page.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Artchen520/dsh-skill-hub.git"
+    "url": "git+https://github.com/Artchen520/dsh-owned-skills.git"
   },
-  "homepage": "https://github.com/Artchen520/dsh-skill-hub#readme",
+  "homepage": "https://github.com/Artchen520/dsh-owned-skills#readme",
   "bugs": {
-    "url": "https://github.com/Artchen520/dsh-skill-hub/issues"
+    "url": "https://github.com/Artchen520/dsh-owned-skills/issues"
   },
   "author": "Artchen520",
   "type": "module",
